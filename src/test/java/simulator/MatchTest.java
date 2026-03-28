@@ -73,10 +73,11 @@ public class MatchTest {
 
     @Test
     void matchAwayTeamScoresGoalTest() {
-        Team home = new Team("A", 50, 50);
-        Team away = new Team("B", 50, 50);
-        // Мок: при 1 забивают гости
-        RandomGenerator mockRandom = bound -> 1;
+        Team home = new Team("A", 50, 50); // homeChance = 5
+        Team away = new Team("B", 50, 50); // awayChance = 5
+        
+        // Ставим 7, так как 7 >= 5 (не гол дома) и 7 < 10 (гол гостей)
+        RandomGenerator mockRandom = bound -> 7; 
         Match match = new Match(home, away, mockRandom);
 
         match.tick();
@@ -90,7 +91,7 @@ public class MatchTest {
         Team home = new Team("A", 50, 50);
         Team away = new Team("B", 50, 50);
         // Мок: при 50 никто не забивает
-        RandomGenerator mockRandom = bound -> 50;
+        RandomGenerator mockRandom = bound -> 500;
         Match match = new Match(home, away, mockRandom);
 
         match.tick();
