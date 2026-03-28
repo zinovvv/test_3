@@ -7,28 +7,23 @@ public class MatchTest {
 
     @Test
     void matchCreationTest() {
-        // Пытаемся создать матч
-        Match match = new Match();
+        Team t1 = new Team("A", 1, 1);
+        Team t2 = new Team("B", 1, 1);
+        Match match = new Match(t1, t2);
         
-        // Проверяем, что объект создался
         Assertions.assertNotNull(match);
-        
-        // Проверяем, что начальный счет 0:0
         Assertions.assertEquals(0, match.getHomeScore());
         Assertions.assertEquals(0, match.getAwayScore());
     }
 
     @Test
     void matchTimeTickTest() {
-        Match match = new Match();
+        Team t1 = new Team("A", 1, 1);
+        Team t2 = new Team("B", 1, 1);
+        Match match = new Match(t1, t2);
         
-        // В начале матча время равно 0
         Assertions.assertEquals(0, match.getCurrentMinute());
-        
-        // Симулируем 1 минуту
         match.tick();
-        
-        // Время должно стать 1
         Assertions.assertEquals(1, match.getCurrentMinute());
     }
 
