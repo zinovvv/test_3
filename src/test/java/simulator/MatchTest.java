@@ -1,7 +1,5 @@
 package simulator;
 
-import java.util.random.RandomGenerator;
-
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -11,7 +9,10 @@ public class MatchTest {
     void matchCreationTest() {
         Team t1 = new Team("A", 1, 1);
         Team t2 = new Team("B", 1, 1);
-        Match match = new Match(t1, t2);
+        // Мок, который ничего не делает (не приводит к голам)
+        RandomGenerator dummyRandom = bound -> 99; 
+        
+        Match match = new Match(t1, t2, dummyRandom);
         
         Assertions.assertNotNull(match);
         Assertions.assertEquals(0, match.getHomeScore());
@@ -22,7 +23,9 @@ public class MatchTest {
     void matchTimeTickTest() {
         Team t1 = new Team("A", 1, 1);
         Team t2 = new Team("B", 1, 1);
-        Match match = new Match(t1, t2);
+        RandomGenerator dummyRandom = bound -> 99; 
+        
+        Match match = new Match(t1, t2, dummyRandom);
         
         Assertions.assertEquals(0, match.getCurrentMinute());
         match.tick();
@@ -31,14 +34,12 @@ public class MatchTest {
 
     @Test
     void matchTeamsTest() {
-        // Создаем две команды
         Team spartak = new Team("Спартак", 80, 60);
         Team zenit = new Team("Зенит", 85, 70);
+        RandomGenerator dummyRandom = bound -> 99; 
         
-        // Передаем их в матч 
-        Match match = new Match(spartak, zenit);
+        Match match = new Match(spartak, zenit, dummyRandom);
         
-        // Проверяем, что матч запомнил команды
         Assertions.assertEquals("Спартак", match.getHomeTeam().getName());
         Assertions.assertEquals("Зенит", match.getAwayTeam().getName());
     }
