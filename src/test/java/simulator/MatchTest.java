@@ -98,4 +98,22 @@ public class MatchTest {
         Assertions.assertEquals(0, match.getHomeScore());
         Assertions.assertEquals(0, match.getAwayScore());
     }
+
+    @Test
+    void matchStatsInfluenceGoalTest() {
+        // Сильная атака против слабой защиты
+        Team strongHome = new Team("Strong", 100, 50);
+        Team weakAway = new Team("Weak", 50, 10);
+        
+        // Разница (Атака 100 - Защита 10) = 90
+        // Допустим, гол при dice < разница
+        // Если выпало 50 — это гол
+        RandomGenerator mockRandom = bound -> 50; 
+        Match match = new Match(strongHome, weakAway, mockRandom);
+
+        match.tick();
+
+        // Ожидаем гол из-за превосходства в классе
+        Assertions.assertEquals(1, match.getHomeScore());
+    }
 }
