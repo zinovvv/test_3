@@ -70,4 +70,32 @@ public class MatchTest {
         // Ожидаем, что счет стал 1:0, так как генератор выдал идеальное число для гола
         Assertions.assertEquals(1, match.getHomeScore());
     }
+
+    @Test
+    void matchAwayTeamScoresGoalTest() {
+        Team home = new Team("A", 50, 50);
+        Team away = new Team("B", 50, 50);
+        // Мок: при 1 забивают гости
+        RandomGenerator mockRandom = bound -> 1;
+        Match match = new Match(home, away, mockRandom);
+
+        match.tick();
+
+        Assertions.assertEquals(0, match.getHomeScore());
+        Assertions.assertEquals(1, match.getAwayScore());
+    }
+
+    @Test
+    void matchNoGoalTest() {
+        Team home = new Team("A", 50, 50);
+        Team away = new Team("B", 50, 50);
+        // Мок: при 50 никто не забивает
+        RandomGenerator mockRandom = bound -> 50;
+        Match match = new Match(home, away, mockRandom);
+
+        match.tick();
+
+        Assertions.assertEquals(0, match.getHomeScore());
+        Assertions.assertEquals(0, match.getAwayScore());
+    }
 }
