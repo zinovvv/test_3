@@ -26,12 +26,13 @@ public class Match {
 
     public void tick() {
         currentMinute++;
-        
-        // Минимальная логика для прохождения теста: 
-        // Если генератор выдал 0, забивают хозяева.
-        // todo: Усложнить логику с учетом характеристик атаки и защиты!
-        if (random.nextInt(100) == 0) {
+        int dice = random.nextInt(100);
+
+        if (dice == 0) {
             homeScore++;
+        } else if (dice == 1) {
+            awayScore++;
         }
+        // Во всех остальных случаях (2-99) голов нет
     }
 }
