@@ -1,5 +1,7 @@
 package simulator;
 
+import java.util.random.RandomGenerator;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -39,5 +41,32 @@ public class MatchTest {
         // Проверяем, что матч запомнил команды
         Assertions.assertEquals("Спартак", match.getHomeTeam().getName());
         Assertions.assertEquals("Зенит", match.getAwayTeam().getName());
+    }
+
+    @Test
+    void matchHomeTeamScoresGoalTest() {
+        Team home = new Team("Спартак", 80, 50);
+        Team away = new Team("Зенит", 80, 50);
+        
+        // Создаем MOCK-объект (подставной генератор)
+        // Допустим, если он возвращает 0, значит сработала логика гола хозяев
+        RandomGenerator mockRandom = new RandomGenerator() {
+            @Override
+            public int nextInt(int bound) {
+                return 0; 
+            }
+        };
+        
+        // Передаем генератор третьим параметром
+        Match match = new Match(home, away, mockRandom);
+        
+        // Проверяем начальный счет
+        Assertions.assertEquals(0, match.getHomeScore());
+        
+        // Симулируем минуту матча
+        match.tick();
+        
+        // Ожидаем, что счет стал 1:0, так как генератор выдал идеальное число для гола
+        Assertions.assertEquals(1, match.getHomeScore());
     }
 }
